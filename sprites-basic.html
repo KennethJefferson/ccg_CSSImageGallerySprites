@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic CSS Sprites - From Transcript</title>
+    <style>
+        /*
+         * CSS Sprites - Basic Implementation
+         * Directly from the course transcript
+         *
+         * Key concepts:
+         * - Combining multiple images into one file
+         * - Using background-position to show specific portions
+         * - Reducing HTTP requests for better performance
+         */
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        .code-reference {
+            background: #fff;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #764ba2;
+            font-family: monospace;
+        }
+
+        .demo-area {
+            background: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .icon-label {
+            display: inline-block;
+            text-align: center;
+            margin: 10px 20px;
+        }
+
+        .icon-label span {
+            display: block;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /*
+         * CSS Sprites - Exact technique from transcript
+         *
+         * "It involves combining multiple images in a single image
+         * and using CSS to display only the required portion of the image"
+         */
+
+        /* Home icon - from transcript */
+        #home {
+            width: 46px;
+            height: 44px;
+            /* background: url() and position 0 0 - first icon in sprite */
+            background: url('images/icons-sprite.png') 0 0 no-repeat;
+        }
+
+        /* Back icon - from transcript */
+        #back {
+            width: 43px;
+            height: 44px;
+            /* Negative position shifts the background left to show next icon */
+            /* "-91" in transcript to select different part of image */
+            background: url('images/icons-sprite.png') -50px 0 no-repeat;
+        }
+
+        /* Forward icon - extending the pattern */
+        #forward {
+            width: 43px;
+            height: 44px;
+            background: url('images/icons-sprite.png') -100px 0 no-repeat;
+        }
+
+        /* Settings icon - extending the pattern */
+        #settings {
+            width: 44px;
+            height: 44px;
+            background: url('images/icons-sprite.png') -150px 0 no-repeat;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Sprites - Basic Implementation</h1>
+
+    <div class="code-reference">
+        <strong>From Transcript:</strong><br>
+        "It is a technique that is used to reduce the number of HTTP requests required
+        by a webpage. It involves combining multiple images in a single image and using
+        CSS to display only the required portion of the image."
+    </div>
+
+    <h2>The Sprite Sheet</h2>
+    <div class="demo-area">
+        <p>This is our combined image (sprite sheet) containing all icons:</p>
+        <img src="images/icons-sprite.png" alt="Icon Sprite Sheet"
+             style="border: 2px dashed #ccc; padding: 10px; background: #f9f9f9;">
+        <p style="margin-top: 10px; color: #666; font-size: 14px;">
+            <em>Note: If no sprite image is present, see the README for creating one.</em>
+        </p>
+    </div>
+
+    <h2>Individual Icons from Sprite</h2>
+    <div class="demo-area">
+        <p>Using CSS background-position to show only specific parts:</p>
+
+        <!--
+            From transcript:
+            "We will be having some image tags like this and inside this
+            we will be having different IDs for showing different part of the image"
+        -->
+
+        <div class="icon-label">
+            <!-- The source uses a transparent GIF because src cannot be empty -->
+            <!-- "We are only putting this because it will add a small transparent image
+                 because the source attribute cannot be empty" -->
+            <img id="home" src="images/transparent.gif" width="1" height="1" alt="Home">
+            <span>Home (0, 0)</span>
+        </div>
+
+        <div class="icon-label">
+            <img id="back" src="images/transparent.gif" width="1" height="1" alt="Back">
+            <span>Back (-50px, 0)</span>
+        </div>
+
+        <div class="icon-label">
+            <img id="forward" src="images/transparent.gif" width="1" height="1" alt="Forward">
+            <span>Forward (-100px, 0)</span>
+        </div>
+
+        <div class="icon-label">
+            <img id="settings" src="images/transparent.gif" width="1" height="1" alt="Settings">
+            <span>Settings (-150px, 0)</span>
+        </div>
+    </div>
+
+    <div class="code-reference">
+        <strong>CSS Applied (from transcript):</strong><br><br>
+        <code>
+            #home {<br>
+            &nbsp;&nbsp;width: 46px;<br>
+            &nbsp;&nbsp;height: 44px;<br>
+            &nbsp;&nbsp;background: url('images/icons-sprite.png') 0 0;<br>
+            }<br><br>
+            #back {<br>
+            &nbsp;&nbsp;width: 43px;<br>
+            &nbsp;&nbsp;height: 44px;<br>
+            &nbsp;&nbsp;background: url('images/icons-sprite.png') -91px 0;<br>
+            }
+        </code>
+    </div>
+
+    <h2>Why Use Sprites?</h2>
+    <div class="demo-area">
+        <ul>
+            <li><strong>Reduced HTTP Requests:</strong> One image file instead of multiple</li>
+            <li><strong>Faster Page Load:</strong> Fewer requests = faster loading</li>
+            <li><strong>Caching Benefits:</strong> One file cached serves all icons</li>
+            <li><strong>No Image Flicker:</strong> All icons loaded at once</li>
+        </ul>
+    </div>
+
+    <div class="code-reference">
+        <strong>Key Technique:</strong><br>
+        The transparent.gif is used as the src attribute value because
+        the src attribute cannot be empty. The actual icon display comes
+        from the CSS background property with the sprite image.
+    </div>
+</body>
+</html>

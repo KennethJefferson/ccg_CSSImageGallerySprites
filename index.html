@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Image Gallery & Sprites Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>CSS Image Gallery & Sprites</h1>
+        <p>Demonstrating CSS Grid layout for galleries and CSS Sprites technique for optimized image loading</p>
+    </header>
+
+    <main>
+        <!-- Section 1: CSS Image Gallery -->
+        <section class="demo-section">
+            <h2>1. CSS Image Gallery</h2>
+            <p class="description">
+                An image gallery is a collection of images arranged in a grid.
+                Using CSS Grid with <code>grid-template-columns</code> and <code>repeat()</code> function
+                for responsive column layouts.
+            </p>
+
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="images/photo1.jpg" alt="Gallery Image 1">
+                    <div class="caption">Mountain Landscape</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/photo2.jpg" alt="Gallery Image 2">
+                    <div class="caption">Ocean Sunset</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/photo3.jpg" alt="Gallery Image 3">
+                    <div class="caption">Forest Trail</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/photo4.jpg" alt="Gallery Image 4">
+                    <div class="caption">City Skyline</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/photo5.jpg" alt="Gallery Image 5">
+                    <div class="caption">Desert Dunes</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/photo6.jpg" alt="Gallery Image 6">
+                    <div class="caption">Autumn Colors</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: CSS Sprites -->
+        <section class="demo-section">
+            <h2>2. CSS Sprites</h2>
+            <p class="description">
+                CSS Sprites combine multiple images into a single image to reduce HTTP requests.
+                We use <code>background-position</code> to display only the required portion of the combined image.
+            </p>
+
+            <div class="sprites-demo">
+                <h3>Navigation Icons (from sprite sheet)</h3>
+                <div class="icon-row">
+                    <div class="icon-container">
+                        <img id="home" src="images/transparent.gif" width="1" height="1" alt="Home">
+                        <span>Home</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="back" src="images/transparent.gif" width="1" height="1" alt="Back">
+                        <span>Back</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="forward" src="images/transparent.gif" width="1" height="1" alt="Forward">
+                        <span>Forward</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="settings" src="images/transparent.gif" width="1" height="1" alt="Settings">
+                        <span>Settings</span>
+                    </div>
+                </div>
+
+                <h3>Social Media Icons (from sprite sheet)</h3>
+                <div class="icon-row">
+                    <div class="icon-container">
+                        <img id="facebook" src="images/transparent.gif" width="1" height="1" alt="Facebook">
+                        <span>Facebook</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="twitter" src="images/transparent.gif" width="1" height="1" alt="Twitter">
+                        <span>Twitter</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="instagram" src="images/transparent.gif" width="1" height="1" alt="Instagram">
+                        <span>Instagram</span>
+                    </div>
+                    <div class="icon-container">
+                        <img id="linkedin" src="images/transparent.gif" width="1" height="1" alt="LinkedIn">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Sprite Sheet Reference -->
+        <section class="demo-section">
+            <h2>3. How Sprites Work</h2>
+            <div class="sprite-explanation">
+                <div class="explanation-box">
+                    <h3>The Sprite Sheet</h3>
+                    <p>Multiple icons combined into one image file:</p>
+                    <div class="sprite-preview">
+                        <img src="images/icons-sprite.png" alt="Icon Sprite Sheet">
+                    </div>
+                </div>
+                <div class="explanation-box">
+                    <h3>Background Position</h3>
+                    <p>CSS uses negative background-position values to show different parts:</p>
+                    <pre><code>/* Home icon at position 0,0 */
+#home {
+    background: url('icons-sprite.png') 0 0;
+}
+
+/* Back icon at position -50px from left */
+#back {
+    background: url('icons-sprite.png') -50px 0;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Sprite Navigation -->
+        <section class="demo-section">
+            <h2>4. Interactive Navigation Bar</h2>
+            <p class="description">A practical example using sprites for a navigation bar with hover effects.</p>
+
+            <nav class="sprite-nav">
+                <a href="#" class="nav-icon nav-home" title="Home">
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-icon nav-gallery" title="Gallery">
+                    <span>Gallery</span>
+                </a>
+                <a href="#" class="nav-icon nav-about" title="About">
+                    <span>About</span>
+                </a>
+                <a href="#" class="nav-icon nav-contact" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </nav>
+        </section>
+    </main>
+
+    <footer>
+        <p>CSS Image Gallery & Sprites Demo - Java Fullstack Developer Course</p>
+        <p><small>Demonstrates CSS Grid for galleries and CSS Sprites for optimized image loading</small></p>
+    </footer>
+</body>
+</html>

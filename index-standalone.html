@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Image Gallery & Sprites - Standalone Demo</title>
+    <style>
+        /* ============================================
+           CSS Image Gallery & Sprites - Standalone
+           This file contains all CSS inline for easy demo
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .demo-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-section h2 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .description code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #764ba2;
+        }
+
+        /* ============================================
+           SECTION 1: CSS Image Gallery
+           Using CSS Grid with grid-template-columns
+           ============================================ */
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
+            grid-gap: 15px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .caption {
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 500;
+            color: #444;
+            background: #fafafa;
+        }
+
+        @media (max-width: 768px) {
+            .image-gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .image-gallery { grid-template-columns: 1fr; }
+        }
+
+        /* ============================================
+           SECTION 2: CSS Sprites (Using inline SVG data URIs)
+           ============================================ */
+
+        .sprites-demo {
+            background: #fafafa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .sprites-demo h3 {
+            margin: 1rem 0;
+            color: #555;
+        }
+
+        .icon-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .icon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon-container span {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Sprite icons using CSS-only approach with data URIs */
+        .sprite-icon {
+            width: 48px;
+            height: 48px;
+            background-size: 192px 48px;
+            background-repeat: no-repeat;
+            border-radius: 8px;
+        }
+
+        /* Navigation sprite - 4 icons horizontal */
+        .nav-sprite {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='48'%3E%3C!-- Home --%3E%3Crect x='4' y='4' width='40' height='40' rx='8' fill='%23667eea'/%3E%3Cpath d='M24 12L12 22h4v12h16V22h4L24 12zm-4 20v-8h8v8h-8z' fill='white'/%3E%3C!-- Back --%3E%3Crect x='52' y='4' width='40' height='40' rx='8' fill='%23764ba2'/%3E%3Cpath d='M80 24H64l6-6-2-2-10 10 10 10 2-2-6-6h16v-4z' fill='white'/%3E%3C!-- Forward --%3E%3Crect x='100' y='4' width='40' height='40' rx='8' fill='%2348bb78'/%3E%3Cpath d='M112 24h16l-6-6 2-2 10 10-10 10-2-2 6-6h-16v-4z' fill='white'/%3E%3C!-- Settings --%3E%3Crect x='148' y='4' width='40' height='40' rx='8' fill='%23ed8936'/%3E%3Ccircle cx='168' cy='24' r='6' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M168 14v4m0 12v4m-10-10h4m12 0h4m-15.5-7l2.8 2.8m9.4 9.4l2.8 2.8m0-15l-2.8 2.8m-9.4 9.4l-2.8 2.8' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+        }
+
+        .icon-home { background-position: 0 0; }
+        .icon-back { background-position: -48px 0; }
+        .icon-forward { background-position: -96px 0; }
+        .icon-settings { background-position: -144px 0; }
+
+        /* Social sprite - 4 icons horizontal */
+        .social-sprite {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='48'%3E%3C!-- Facebook --%3E%3Crect x='4' y='4' width='40' height='40' rx='8' fill='%231877f2'/%3E%3Cpath d='M28 24h-3v10h-4V24h-2v-3h2v-2c0-2.5 1-4 4-4h3v3h-2c-1 0-1 .5-1 1v2h3l-.5 3z' fill='white'/%3E%3C!-- Twitter --%3E%3Crect x='52' y='4' width='40' height='40' rx='8' fill='%231da1f2'/%3E%3Cpath d='M82 19c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1-1.5-1.6-4-1.7-5.6-.2-1 1-1.4 2.4-1.1 3.8-3.3-.2-6.4-1.7-8.5-4.3-1.1 1.9-.5 4.3 1.3 5.5-.6 0-1.2-.2-1.8-.5 0 2 1.4 3.6 3.3 4-.6.2-1.3.2-1.9.1.5 1.7 2.1 2.8 3.9 2.9-1.5 1.2-3.3 1.8-5.2 1.8h-1c1.9 1.2 4.1 1.9 6.3 1.9 7.6 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2z' fill='white'/%3E%3C!-- Instagram --%3E%3Crect x='100' y='4' width='40' height='40' rx='8' fill='url(%23ig)'/%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23feda75'/%3E%3Cstop offset='25%25' stop-color='%23fa7e1e'/%3E%3Cstop offset='50%25' stop-color='%23d62976'/%3E%3Cstop offset='75%25' stop-color='%23962fbf'/%3E%3Cstop offset='100%25' stop-color='%234f5bd5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='108' y='12' width='24' height='24' rx='6' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='120' cy='24' r='5' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='128' cy='16' r='2' fill='white'/%3E%3C!-- LinkedIn --%3E%3Crect x='148' y='4' width='40' height='40' rx='8' fill='%230077b5'/%3E%3Cpath d='M159 34h4V24c0-1 .5-2 2-2s2 1 2 2v10h4V23c0-3-1.5-5-4.5-5-2 0-3 1-3.5 2v-2h-4v16zm-3-18c1.5 0 2.5-1 2.5-2.5S157.5 11 156 11s-2.5 1-2.5 2.5 1 2.5 2.5 2.5zm-2 18h4V18h-4v16z' fill='white'/%3E%3C/svg%3E");
+        }
+
+        .icon-facebook { background-position: 0 0; }
+        .icon-twitter { background-position: -48px 0; }
+        .icon-instagram { background-position: -96px 0; }
+        .icon-linkedin { background-position: -144px 0; }
+
+        /* ============================================
+           SECTION 3: Code Display
+           ============================================ */
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        pre code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .explanation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .explanation-grid { grid-template-columns: 1fr; }
+        }
+
+        .explanation-box {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        /* ============================================
+           SECTION 4: Interactive Navigation Bar
+           ============================================ */
+
+        .sprite-nav {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .sprite-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 2rem;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .sprite-nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sprite-nav .nav-icon-img {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 0.5rem;
+            background-size: 128px 32px;
+            background-repeat: no-repeat;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='32'%3E%3Cpath d='M16 6L4 14h3v10h6v-6h6v6h6V14h3L16 6z' fill='white'/%3E%3Crect x='36' y='4' width='24' height='24' rx='2' fill='none' stroke='white' stroke-width='2'/%3E%3Cline x1='40' y1='12' x2='56' y2='12' stroke='white' stroke-width='2'/%3E%3Cline x1='40' y1='20' x2='56' y2='20' stroke='white' stroke-width='2'/%3E%3Ccircle cx='80' cy='16' r='10' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M76 12h8v2h-6v3h5v2h-5v5h-2V12z' fill='white'/%3E%3Ccircle cx='112' cy='10' r='5' fill='white'/%3E%3Cpath d='M112 17c-6 0-10 3-10 7v4h20v-4c0-4-4-7-10-7z' fill='white'/%3E%3C/svg%3E");
+        }
+
+        .sprite-nav .home-icon { background-position: 0 0; }
+        .sprite-nav .gallery-icon { background-position: -32px 0; }
+        .sprite-nav .about-icon { background-position: -64px 0; }
+        .sprite-nav .contact-icon { background-position: -96px 0; }
+
+        .sprite-nav span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer small { color: #aaa; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CSS Image Gallery & Sprites</h1>
+        <p>Standalone demo with embedded CSS and SVG sprites</p>
+    </header>
+
+    <main>
+        <!-- Section 1: CSS Image Gallery -->
+        <section class="demo-section">
+            <h2>1. CSS Image Gallery</h2>
+            <p class="description">
+                Using CSS Grid with <code>grid-template-columns: repeat(3, 1fr)</code>
+                for a responsive 3-column layout.
+            </p>
+
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=1" alt="Gallery Image 1">
+                    <div class="caption">Mountain Landscape</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=2" alt="Gallery Image 2">
+                    <div class="caption">Ocean Sunset</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Gallery Image 3">
+                    <div class="caption">Forest Trail</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=4" alt="Gallery Image 4">
+                    <div class="caption">City Skyline</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=5" alt="Gallery Image 5">
+                    <div class="caption">Desert Dunes</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=6" alt="Gallery Image 6">
+                    <div class="caption">Autumn Colors</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: CSS Sprites -->
+        <section class="demo-section">
+            <h2>2. CSS Sprites Demo</h2>
+            <p class="description">
+                Multiple icons combined into single images, displayed using
+                <code>background-position</code> to show specific portions.
+            </p>
+
+            <div class="sprites-demo">
+                <h3>Navigation Icons</h3>
+                <div class="icon-row">
+                    <div class="icon-container">
+                        <div class="sprite-icon nav-sprite icon-home"></div>
+                        <span>Home</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon nav-sprite icon-back"></div>
+                        <span>Back</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon nav-sprite icon-forward"></div>
+                        <span>Forward</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon nav-sprite icon-settings"></div>
+                        <span>Settings</span>
+                    </div>
+                </div>
+
+                <h3>Social Media Icons</h3>
+                <div class="icon-row">
+                    <div class="icon-container">
+                        <div class="sprite-icon social-sprite icon-facebook"></div>
+                        <span>Facebook</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon social-sprite icon-twitter"></div>
+                        <span>Twitter</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon social-sprite icon-instagram"></div>
+                        <span>Instagram</span>
+                    </div>
+                    <div class="icon-container">
+                        <div class="sprite-icon social-sprite icon-linkedin"></div>
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works -->
+        <section class="demo-section">
+            <h2>3. How Sprites Work</h2>
+            <div class="explanation-grid">
+                <div class="explanation-box">
+                    <h3>The Sprite Sheet</h3>
+                    <p>Icons are arranged horizontally in a single image file.</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                        Each icon is 48px wide, total sprite width: 192px
+                    </p>
+                    <div style="margin-top: 15px; display: flex; gap: 5px;">
+                        <div class="sprite-icon nav-sprite icon-home"></div>
+                        <div class="sprite-icon nav-sprite icon-back"></div>
+                        <div class="sprite-icon nav-sprite icon-forward"></div>
+                        <div class="sprite-icon nav-sprite icon-settings"></div>
+                    </div>
+                </div>
+                <div class="explanation-box">
+                    <h3>Background Position</h3>
+                    <p>CSS uses negative values to shift the visible area:</p>
+                    <pre><code>.icon-home { background-position: 0 0; }
+.icon-back { background-position: -48px 0; }
+.icon-forward { background-position: -96px 0; }
+.icon-settings { background-position: -144px 0; }</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Navigation -->
+        <section class="demo-section">
+            <h2>4. Navigation Bar Using Sprites</h2>
+            <p class="description">
+                A practical implementation showing sprites in a navigation bar with hover effects.
+            </p>
+
+            <nav class="sprite-nav">
+                <a href="#">
+                    <div class="nav-icon-img home-icon"></div>
+                    <span>Home</span>
+                </a>
+                <a href="#">
+                    <div class="nav-icon-img gallery-icon"></div>
+                    <span>Gallery</span>
+                </a>
+                <a href="#">
+                    <div class="nav-icon-img about-icon"></div>
+                    <span>About</span>
+                </a>
+                <a href="#">
+                    <div class="nav-icon-img contact-icon"></div>
+                    <span>Contact</span>
+                </a>
+            </nav>
+        </section>
+    </main>
+
+    <footer>
+        <p>CSS Image Gallery & Sprites Demo</p>
+        <p><small>Java Fullstack Developer Course - Frontend Development</small></p>
+    </footer>
+</body>
+</html>

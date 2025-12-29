@@ -1,0 +1,382 @@
+/* ============================================
+   CSS Image Gallery & Sprites - Stylesheet
+   ============================================ */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Demo Sections */
+.demo-section {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.demo-section h2 {
+    color: #667eea;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.demo-section h3 {
+    color: #555;
+    margin: 1.5rem 0 1rem 0;
+}
+
+.description {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.description code {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    color: #764ba2;
+}
+
+/* ============================================
+   SECTION 1: CSS Image Gallery
+   Using CSS Grid with grid-template-columns
+   ============================================ */
+
+.image-gallery {
+    /* CSS Grid Layout - Main technique from transcript */
+    display: grid;
+
+    /* Creates 3 equal columns using repeat() and 1fr */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* Auto rows for flexible height */
+    grid-auto-rows: auto;
+
+    /* Gap between grid items */
+    grid-gap: 15px;
+}
+
+.gallery-item {
+    /* Container for each gallery image */
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    /* Image sizing using viewport width (vw) as shown in transcript */
+    width: 100%;
+    height: auto;
+    display: block;
+
+    /* Alternative: Use fixed viewport width
+       width: 23vw; - as shown in transcript for 3 columns */
+}
+
+.gallery-item .caption {
+    padding: 0.75rem;
+    text-align: center;
+    font-weight: 500;
+    color: #444;
+    background: #fafafa;
+}
+
+/* Responsive Gallery */
+@media (max-width: 768px) {
+    .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .image-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   SECTION 2: CSS Sprites
+   Technique to reduce HTTP requests
+   ============================================ */
+
+.sprites-demo {
+    background: #fafafa;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.icon-row {
+    display: flex;
+    gap: 2rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon-container span {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/*
+   CSS Sprites Implementation
+   ---------------------------
+   The technique uses a combined image and background-position
+   to show only the required portion of the sprite sheet.
+
+   As shown in transcript:
+   - Home icon: background-position 0 0
+   - Back icon: background-position -91px 0 (negative to move left)
+*/
+
+/* Navigation Icons Sprite */
+#home {
+    width: 46px;
+    height: 44px;
+    background: url('images/icons-sprite.png') 0 0 no-repeat;
+}
+
+#back {
+    width: 43px;
+    height: 44px;
+    /* Negative position to show second icon in sprite */
+    background: url('images/icons-sprite.png') -50px 0 no-repeat;
+}
+
+#forward {
+    width: 43px;
+    height: 44px;
+    background: url('images/icons-sprite.png') -100px 0 no-repeat;
+}
+
+#settings {
+    width: 44px;
+    height: 44px;
+    background: url('images/icons-sprite.png') -150px 0 no-repeat;
+}
+
+/* Social Media Icons Sprite */
+#facebook {
+    width: 44px;
+    height: 44px;
+    background: url('images/social-sprite.png') 0 0 no-repeat;
+}
+
+#twitter {
+    width: 44px;
+    height: 44px;
+    background: url('images/social-sprite.png') -50px 0 no-repeat;
+}
+
+#instagram {
+    width: 44px;
+    height: 44px;
+    background: url('images/social-sprite.png') -100px 0 no-repeat;
+}
+
+#linkedin {
+    width: 44px;
+    height: 44px;
+    background: url('images/social-sprite.png') -150px 0 no-repeat;
+}
+
+/* ============================================
+   SECTION 3: Sprite Explanation
+   ============================================ */
+
+.sprite-explanation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .sprite-explanation {
+        grid-template-columns: 1fr;
+    }
+}
+
+.explanation-box {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.sprite-preview {
+    background: #fff;
+    padding: 1rem;
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.sprite-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+pre {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+pre code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ============================================
+   SECTION 4: Interactive Navigation Bar
+   Practical sprite implementation
+   ============================================ */
+
+.sprite-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.nav-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    color: white;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+.nav-icon::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 32px;
+    background: url('images/nav-sprite.png') no-repeat;
+    margin-bottom: 0.5rem;
+}
+
+/* Sprite positions for navigation icons */
+.nav-home::before {
+    background-position: 0 0;
+}
+
+.nav-gallery::before {
+    background-position: -40px 0;
+}
+
+.nav-about::before {
+    background-position: -80px 0;
+}
+
+.nav-contact::before {
+    background-position: -120px 0;
+}
+
+.nav-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-icon span {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+
+footer small {
+    color: #aaa;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }

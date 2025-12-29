@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Image Gallery - From Transcript</title>
+    <style>
+        /*
+         * Basic Image Gallery CSS
+         * Directly from the course transcript
+         *
+         * Key concepts:
+         * - display: grid for layout
+         * - grid-template-columns with repeat() for columns
+         * - grid-gap for spacing between items
+         * - vw units for responsive sizing
+         */
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .code-reference {
+            background: #fff;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+            font-family: monospace;
+        }
+
+        /* Image Gallery - Exact code from transcript */
+        .image-gallery {
+            /* Using CSS Grid display */
+            display: grid;
+
+            /* Create 3 columns of equal width using repeat() and 1fr */
+            grid-template-columns: repeat(3, 1fr);
+
+            /* Auto rows for flexible height */
+            grid-auto-rows: auto;
+
+            /* Gap between grid items - 10px as shown in transcript */
+            grid-gap: 10px;
+        }
+
+        /* Image styling from transcript */
+        .image-gallery img {
+            /* Width using viewport width units (vw) */
+            /* 23vw allows for 3 images + gaps to fit */
+            width: 23vw;
+
+            /* Auto height maintains aspect ratio */
+            height: auto;
+
+            /* Alternative: 100% width for responsive */
+            /* width: 100%; */
+        }
+    </style>
+</head>
+<body>
+    <h1>Basic Image Gallery</h1>
+    <p style="text-align: center; color: #666;">
+        This example shows the exact code structure from the transcript
+    </p>
+
+    <div class="code-reference">
+        <strong>From Transcript:</strong><br>
+        "We can create a division which will be our main division for our image gallery.
+        And we can put a class image gallery to it... we can use the display grid for it.
+        We can put some columns. So we can put a grid template columns and we would be
+        having three columns. So what we can do, we can have repeat three and one FR."
+    </div>
+
+    <!-- Image Gallery - Structure from transcript -->
+    <div class="image-gallery">
+        <!-- Using placeholder images since dog.jpeg was used in transcript -->
+        <img src="https://picsum.photos/400/300?random=1" alt="Gallery Image 1">
+        <img src="https://picsum.photos/400/300?random=2" alt="Gallery Image 2">
+        <img src="https://picsum.photos/400/300?random=3" alt="Gallery Image 3">
+        <img src="https://picsum.photos/400/300?random=4" alt="Gallery Image 4">
+        <img src="https://picsum.photos/400/300?random=5" alt="Gallery Image 5">
+        <img src="https://picsum.photos/400/300?random=6" alt="Gallery Image 6">
+    </div>
+
+    <div class="code-reference" style="margin-top: 30px;">
+        <strong>CSS Applied:</strong><br>
+        <code>
+            .image-gallery {<br>
+            &nbsp;&nbsp;display: grid;<br>
+            &nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>
+            &nbsp;&nbsp;grid-auto-rows: auto;<br>
+            &nbsp;&nbsp;grid-gap: 10px;<br>
+            }<br><br>
+            .image-gallery img {<br>
+            &nbsp;&nbsp;width: 23vw;<br>
+            &nbsp;&nbsp;height: auto;<br>
+            }
+        </code>
+    </div>
+</body>
+</html>
